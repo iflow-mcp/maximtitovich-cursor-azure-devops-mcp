@@ -935,15 +935,6 @@ async function main() {
   // Display the configuration (sensitive data redacted)
   configManager.printConfig();
 
-  // Check if Azure DevOps configuration is valid
-  if (!configManager.isAzureDevOpsConfigValid()) {
-    console.error('Azure DevOps configuration is missing or invalid.');
-    console.error(
-      'Please provide organizationUrl and token via command line, IDE settings, or environment variables.'
-    );
-    process.exit(1);
-  }
-
   try {
     console.error('Starting Azure DevOps MCP Server with stdio transport...');
 
@@ -952,8 +943,8 @@ async function main() {
       await azureDevOpsService.initialize();
       console.error('Azure DevOps API connection initialized successfully');
     } catch (error) {
-      console.error('Failed to initialize Azure DevOps API connection:', error);
-      process.exit(1);
+      console.error('Warning: Failed to initialize Azure DevOps API connection:', error);
+      console.error('Server will start but tools may fail until valid credentials are provided');
     }
 
     // Create transport and connect
@@ -996,19 +987,4 @@ async function main() {
   }
 }
 
-// Handle termination signals
-process.on('SIGINT', () => {
-  console.error('Received SIGINT, shutting down...');
-  process.exit(0);
-});
-
-process.on('SIGTERM', () => {
-  console.error('Received SIGTERM, shutting down...');
-  process.exit(0);
-});
-
-// Run the server
-main().catch(error => {
-  console.error('Unhandled error:', error);
-  process.exit(1);
-});
+main();

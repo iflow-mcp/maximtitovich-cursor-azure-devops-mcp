@@ -1,12 +1,11 @@
 {
-  "name": "cursor-azure-devops-mcp",
+  "name": "@iflow-mcp/maximtitovich-cursor-azure-devops-mcp",
   "version": "1.1.2",
   "description": "MCP Server for Cursor IDE-Azure DevOps Integration",
   "main": "build/index.js",
   "type": "module",
   "bin": {
-    "cursor-azure-devops-mcp": "./build/index.js",
-    "cursor-azure-devops-mcp-sse": "./build/sse-server.js"
+    "iflow-mcp_maximtitovich-cursor-azure-devops-mcp": "./build/index.js"
   },
   "files": [
     "build",

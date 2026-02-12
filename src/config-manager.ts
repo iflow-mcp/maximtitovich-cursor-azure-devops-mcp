@@ -392,9 +392,9 @@ export class ConfigManager {
       },
     };
 
-    console.log('=== Configuration ===');
-    console.log(JSON.stringify(printableConfig, null, 2));
-    console.log('====================');
+    console.error('=== Configuration ===');
+    console.error(JSON.stringify(printableConfig, null, 2));
+    console.error('====================');
   }
 
   /**
